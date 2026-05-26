@@ -3,8 +3,19 @@ authors = ["Damien LaRocque <damien.larocque@sereact.ai>"]
 channels = ["conda-forge"]
 name = "SpaceVecAlg"
 platforms = ["linux-64"]
-version = "0.1.0"
+preview = ["pixi-build"]
 
 [tasks]
 
 [dependencies]
+SpaceVecAlg = { path = "." }
+
+[package]
+name = "SpaceVecAlg"
+version = "0.1.0"
+
+[package.build]
+backend = { name = "pixi-build-cmake", version = "0.*" }
+
+[package.build.config]
+extra-args = ["-DCMAKE_BUILD_TYPE=Release", "-DPYTHON_BINDING=OFF", "-DBUILD_TESTING=OFF",]
