@@ -12,3 +12,6 @@ build*
 .direnv/
 .cache/
 result
+# pixi environments
+.pixi/*
+!.pixi/config.toml
